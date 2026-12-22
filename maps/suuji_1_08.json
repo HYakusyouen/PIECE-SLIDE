@@ -1,0 +1,324 @@
+{
+  "cols": 3,
+  "rows": 3,
+  "cell": 224,
+  "grid_visible": true,
+  "grid_color": [
+    0,
+    0,
+    0
+  ],
+  "grid_kazu": 3,
+  "grid_width": 8,
+  "move_mode": "one",
+  "board": [
+    [
+      {
+        "image_name": "YELLOW.png",
+        "folder": "tiles2",
+        "walk": 1,
+        "flag_1": false,
+        "flag_2": false,
+        "damage": 0,
+        "point": 0,
+        "keyword_1": "",
+        "keyword_2": "",
+        "message_1": "",
+        "message_2": "",
+        "message_3": ""
+      },
+      {
+        "image_name": "YELLOW.png",
+        "folder": "tiles2",
+        "walk": 1,
+        "flag_1": false,
+        "flag_2": false,
+        "damage": 0,
+        "point": 0,
+        "keyword_1": "",
+        "keyword_2": "",
+        "message_1": "",
+        "message_2": "",
+        "message_3": ""
+      },
+      {
+        "image_name": "YELLOW.png",
+        "folder": "tiles2",
+        "walk": 1,
+        "flag_1": false,
+        "flag_2": false,
+        "damage": 0,
+        "point": 0,
+        "keyword_1": "",
+        "keyword_2": "",
+        "message_1": "",
+        "message_2": "",
+        "message_3": ""
+      }
+    ],
+    [
+      {
+        "image_name": "YELLOW.png",
+        "folder": "tiles2",
+        "walk": 1,
+        "flag_1": false,
+        "flag_2": false,
+        "damage": 0,
+        "point": 0,
+        "keyword_1": "",
+        "keyword_2": "",
+        "message_1": "",
+        "message_2": "",
+        "message_3": ""
+      },
+      {
+        "image_name": "YELLOW.png",
+        "folder": "tiles2",
+        "walk": 1,
+        "flag_1": false,
+        "flag_2": false,
+        "damage": 0,
+        "point": 0,
+        "keyword_1": "",
+        "keyword_2": "",
+        "message_1": "",
+        "message_2": "",
+        "message_3": ""
+      },
+      {
+        "image_name": "YELLOW.png",
+        "folder": "tiles2",
+        "walk": 1,
+        "flag_1": false,
+        "flag_2": false,
+        "damage": 0,
+        "point": 0,
+        "keyword_1": "",
+        "keyword_2": "",
+        "message_1": "",
+        "message_2": "",
+        "message_3": ""
+      }
+    ],
+    [
+      {
+        "image_name": "YELLOW.png",
+        "folder": "tiles2",
+        "walk": 1,
+        "flag_1": false,
+        "flag_2": false,
+        "damage": 0,
+        "point": 0,
+        "keyword_1": "",
+        "keyword_2": "",
+        "message_1": "",
+        "message_2": "",
+        "message_3": ""
+      },
+      {
+        "image_name": "YELLOW.png",
+        "folder": "tiles2",
+        "walk": 1,
+        "flag_1": false,
+        "flag_2": false,
+        "damage": 0,
+        "point": 0,
+        "keyword_1": "",
+        "keyword_2": "",
+        "message_1": "",
+        "message_2": "",
+        "message_3": ""
+      },
+      {
+        "image_name": "YELLOW.png",
+        "folder": "tiles2",
+        "walk": 1,
+        "flag_1": false,
+        "flag_2": false,
+        "damage": 0,
+        "point": 0,
+        "keyword_1": "",
+        "keyword_2": "",
+        "message_1": "",
+        "message_2": "",
+        "message_3": ""
+      }
+    ]
+  ],
+  "pieces": [
+    {
+      "image_name": "no_3.png",
+      "folder": "player1",
+      "team": "ally",
+      "moves": [],
+      "flag": false,
+      "keyword": "3",
+      "x": 0,
+      "y": 2
+    },
+    {
+      "image_name": "no_2.png",
+      "folder": "player1",
+      "team": "ally",
+      "moves": [],
+      "flag": false,
+      "keyword": "2",
+      "x": 0,
+      "y": 1
+    },
+    {
+      "image_name": "no_4.png",
+      "folder": "player1",
+      "team": "ally",
+      "moves": [],
+      "flag": false,
+      "keyword": "4",
+      "x": 1,
+      "y": 1
+    },
+    {
+      "image_name": "no_5.png",
+      "folder": "player1",
+      "team": "ally",
+      "moves": [],
+      "flag": false,
+      "keyword": "5",
+      "x": 2,
+      "y": 0
+    },
+    {
+      "image_name": "no_6.png",
+      "folder": "player1",
+      "team": "ally",
+      "moves": [],
+      "flag": false,
+      "keyword": "6",
+      "x": 2,
+      "y": 2
+    },
+    {
+      "image_name": "no_7.png",
+      "folder": "player1",
+      "team": "ally",
+      "moves": [],
+      "flag": false,
+      "keyword": "7",
+      "move_range": 3,
+      "x": 2,
+      "y": 1
+    },
+    {
+      "image_name": "no_8.png",
+      "folder": "player1",
+      "team": "ally",
+      "moves": [],
+      "flag": false,
+      "keyword": "8",
+      "x": 0,
+      "y": 0
+    },
+    {
+      "image_name": "no_1.png",
+      "folder": "player1",
+      "team": "ally",
+      "moves": [],
+      "flag": false,
+      "keyword": "1",
+      "x": 1,
+      "y": 2
+    }
+  ],
+  "ally_hand": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+  ],
+  "enemy_hand": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+  ],
+  "answer_board": [
+    [
+      {
+        "folder": "player1",
+        "image_name": "no_1.png",
+        "message_1": "1"
+      },
+      {
+        "folder": "player1",
+        "image_name": "no_2.png",
+        "message_1": "2"
+      },
+      {
+        "folder": "player1",
+        "image_name": "no_3.png",
+        "message_1": "3"
+      }
+    ],
+    [
+      {
+        "folder": "player1",
+        "image_name": "no_4.png",
+        "message_1": "4"
+      },
+      {
+        "folder": "player1",
+        "image_name": "no_5.png",
+        "message_1": "5"
+      },
+      {
+        "folder": "player1",
+        "image_name": "no_6.png",
+        "message_1": "6"
+      }
+    ],
+    [
+      {
+        "folder": "player1",
+        "image_name": "no_7.png",
+        "message_1": "7"
+      },
+      {
+        "folder": "player1",
+        "image_name": "no_8.png",
+        "message_1": "8"
+      },
+      null
+    ]
+  ]
+}

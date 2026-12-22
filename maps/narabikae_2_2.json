@@ -1,0 +1,174 @@
+{
+  "cols": 2,
+  "rows": 2,
+  "cell": 264,
+  "grid_visible": true,
+  "grid_color": [
+    255,
+    255,
+    0
+  ],
+  "grid_kazu": 3,
+  "grid_width": 5,
+  "move_mode": "one",
+  "board": [
+    [
+      {
+        "image_name": "nudori_sikaku.png",
+        "folder": "tiles1",
+        "walk": 1,
+        "flag_1": false,
+        "flag_2": false,
+        "damage": 0,
+        "point": 0,
+        "keyword_1": "inu",
+        "keyword_2": "",
+        "message_1": "",
+        "message_2": "",
+        "message_3": ""
+      },
+      {
+        "image_name": "nudori_sikaku.png",
+        "folder": "tiles1",
+        "walk": 1,
+        "flag_1": false,
+        "flag_2": false,
+        "damage": 0,
+        "point": 0,
+        "keyword_1": "kuma",
+        "keyword_2": "",
+        "message_1": "",
+        "message_2": "",
+        "message_3": ""
+      }
+    ],
+    [
+      {
+        "image_name": "nudori_sikaku.png",
+        "folder": "tiles1",
+        "walk": 1,
+        "flag_1": false,
+        "flag_2": false,
+        "damage": 0,
+        "point": 0,
+        "keyword_1": "inu",
+        "keyword_2": "",
+        "message_1": "",
+        "message_2": "",
+        "message_3": ""
+      },
+      {
+        "image_name": "nudori_sikaku.png",
+        "folder": "tiles1",
+        "walk": 1,
+        "flag_1": false,
+        "flag_2": false,
+        "damage": 0,
+        "point": 0,
+        "keyword_1": "",
+        "keyword_2": "",
+        "message_1": "",
+        "message_2": "",
+        "message_3": ""
+      }
+    ]
+  ],
+  "pieces": [
+    {
+      "image_name": "grass.png",
+      "folder": "player1",
+      "team": "ally",
+      "moves": [],
+      "flag": false,
+      "keyword": "inu",
+      "x": 0,
+      "y": 0
+    },
+    {
+      "image_name": "grass.png",
+      "folder": "player1",
+      "team": "ally",
+      "moves": [],
+      "flag": false,
+      "keyword": "inu",
+      "x": 0,
+      "y": 1
+    },
+    {
+      "image_name": "tenohira.png",
+      "folder": "player1",
+      "team": "ally",
+      "moves": [],
+      "flag": false,
+      "keyword": "kuma",
+      "x": 1,
+      "y": 0
+    }
+  ],
+  "ally_hand": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+  ],
+  "enemy_hand": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+  ],
+  "answer_board": [
+    [
+      {
+        "folder": "player1",
+        "image_name": "tenohira.png",
+        "message_1": "kuma"
+      },
+      null
+    ],
+    [
+      {
+        "folder": "player1",
+        "image_name": "grass.png",
+        "message_1": "inu"
+      },
+      {
+        "folder": "player1",
+        "image_name": "grass.png",
+        "message_1": "inu"
+      }
+    ]
+  ]
+}
