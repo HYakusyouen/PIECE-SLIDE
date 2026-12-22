@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>PIECE_SLIDE WEB</title>
+
+    <script type="module"
+        src="https://pyscript.net/releases/2025.8.1/core.js">
+    </script>
+
+    <style>
+
+        body {
+            background-color: #8b5e2b;
+            color: white;
+            text-align: center;
+            margin: 8px;
+        }
+
+        h1 {
+            font-size: 24px;
+            margin: 8px;
+        }
+
+        canvas {
+            max-width: min(100%, 650px);
+            height: auto;
+            display: block;
+            margin: auto;
+            touch-action: none;
+        }
+
+        button, select {
+            background-color: #dddddd;
+            color: black;
+            border: 2px solid #555555;
+            border-radius: 10px;
+            padding: 8px;
+            margin: 5px;
+            font-size: 16px;
+        }
+
+        select {
+            max-width: 60%;
+        }
+
+        /* クリアポップアップ */
+        #win_popup {
+            width: 85%;
+            max-width: 380px;
+            box-sizing: border-box;
+
+            background-color: #fff4cf;
+            color: black;
+
+            border: 4px solid #e0b225;
+            border-radius: 15px;
+            padding: 20px;
+        }
+
+        #win_popup h2 {
+            color: #cc0000;
+            font-size: 30px;
+        }
+
+        #win_popup::backdrop {
+            background-color: rgba(0, 0, 0, 0.5);
+        }
+
+        /* 完成図 */
+        #answer_canvas {
+            max-width: 180px;
+            height: auto;
+            margin: auto;
+        }
+
+        /* ゲーム全体の配置 */
+        .game_layout {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            margin: auto;
+        }
+
+        /* プレイ用碁盤 */
+        .board_area {
+            width: 100%;
+            max-width: 650px;
+            min-width: 0;
+        }
+
+        #game_canvas {
+            max-width: 100%;
+            width: auto;
+            height: auto;
+        }
+
+        /* メッセージ */
+        #game_message {
+            font-size: 15px;
+            margin: 6px 0;
+        }
+
+        /* 操作ボタンと完成図 */
+        .side_panel {
+            display: flex;
+            align-items: flex-start;
+            justify-content: center;
+            gap: 8px;
+            width: 100%;
+            max-width: 650px;
+        }
+
+        /* 操作ボタン */
+        .controls {
+            flex: 1;
+            min-width: 0;
+
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 4px;
+        }
+
+        .controls button,
+        .controls select {
+            font-size: 14px;
+            padding: 6px 8px;
+            margin: 2px;
+            max-width: 100%;
+        }
+
+        /* 完成図 */
+        #answer_area {
+            width: 40%;
+            max-width: 180px;
+            flex-shrink: 0;
+        }
+
+        #answer_area[hidden] {
+            display: none;
+        }
+
+        #answer_area p {
+            margin: 3px 0;
+            font-size: 14px;
+        }
+
+        #answer_canvas {
+            max-width: 100%;
+            height: auto;
+        }
+
+
+
+
+
+        /* ガイドポップアップ */
+        #guide_popup {
+            width: 85%;
+            max-width: 450px;
+            max-height: 85vh;
+            box-sizing: border-box;
+
+            background-color: #fffdf0;
+            color: black;
+
+            border: 3px solid #8b5e2b;
+            border-radius: 15px;
+            padding: 15px;
+        }
+
+        #guide_popup::backdrop {
+            background-color: rgba(0, 0, 0, 0.6);
+        }
+
+        #guide_popup h2 {
+            color: #8b5e2b;
+            font-size: 22px;
+            margin: 5px;
+        }
+
+        /* ガイド説明文 */
+        .guide_content {
+            text-align: left;
+            font-size: 15px;
+            line-height: 1.6;
+            max-height: 50vh;
+            overflow-y: auto;
+        }
+
+        .guide_content h3 {
+            color: #8b5e2b;
+            font-size: 17px;
+        }
+
+        /* ホームページへ戻るボタン */
+        .home_button {
+            display: inline-block;
+            background-color: #4169e1;
+            color: white;
+
+            border: 2px solid white;
+            border-radius: 10px;
+
+            padding: 6px 8px;
+            margin: 2px;
+
+            font-size: 14px;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+
+
+        /* 横向き画面の場合 */
+        @media (orientation: landscape) {
+
+            .game_layout {
+                flex-direction: row;
+                align-items: flex-start;
+                justify-content: center;
+            }
+
+            .board_area {
+                flex: 1;
+            }
+
+            #game_canvas {
+                max-height: calc(100dvh - 85px);
+            }
+
+            .side_panel {
+                flex-direction: column;
+                align-items: center;
+                width: 32%;
+                max-width: 300px;
+            }
+
+            #answer_area {
+                width: 100%;
+                max-width: 200px;
+            }
+        }
+
+        /* 移動方式の選択色 */
+        .move_selected {
+            background-color: #6496ff;
+            color: black;
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <h1>PIECE_SLIDE WEB</h1>
+
+    <div class="game_layout">
+
+        <!-- プレイ用碁盤 -->
+        <div class="board_area">
+
+            <canvas id="game_canvas"
+                    width="450"
+                    height="450">
+            </canvas>
+
+            <p id="game_message">
+                問題を選択してください
+            </p>
+
+            <p id="move_count">
+                移動手数：0手
+            </p>
+
+        </div>
+
+        <!-- 操作ボタンと完成図 -->
+        <div class="side_panel">
+
+            <div class="controls">
+
+                <select id="map_select">
+                    <option value="">問題を選択</option>
+                </select>
+
+                <button id="load_button">
+                    問題読込
+                </button>
+
+                <button id="reset_button">
+                    リスタート
+                </button>
+
+                <button id="move_one_button">
+                    1コマずつ
+                </button>
+
+                <button id="move_straight_button">
+                    ちょくせん
+                </button>
+
+                <button id="guide_button">
+                    ガイド
+                </button>
+
+                <a href="https://www.hyakusyouen.com/"
+                class="home_button">
+                    ホームページへ戻る
+                </a>
+
+
+            </div>
+
+            <!-- 完成図 -->
+            <div id="answer_area" hidden>
+
+                <p>完成図</p>
+
+                <canvas id="answer_canvas"
+                        width="200"
+                        height="200">
+                </canvas>
+
+            </div>
+
+        </div>
+
+    </div>
+
+<!-- クリアポップアップ -->
+<dialog id="win_popup">
+
+    <h2>クリア！</h2>
+
+    <h3>おめでとうございます！</h3>
+
+    <p id="win_moves">今回の手数：0手</p>
+
+    <p id="win_best">自己ベスト：0手</p>
+
+    <button id="win_close_button">
+        OK
+    </button>
+
+</dialog>
+
+
+    <!-- 遊び方ガイド -->
+    <dialog id="guide_popup">
+
+        <h2>PIECE_SLIDE 遊び方ガイド</h2>
+
+        <div class="guide_content">
+
+            <h3>■ ゲームの目的</h3>
+
+            <p>
+                盤上のピースを上下左右に移動させ、
+                完成図と同じ配置にそろえるパズルです。
+            </p>
+
+            <h3>■ ピースの移動</h3>
+
+            <p>
+                動かしたいピースをタップしてください。
+                黄色の枠が表示されます。
+                次に移動先の空きマスをタップすると、
+                ピースが移動します。
+            </p>
+
+            <p>
+                斜め方向への移動や、他のピース、
+                通行禁止マスを飛び越えることはできません。
+            </p>
+
+            <h3>■ 選択の変更・解除</h3>
+
+            <p>
+                別のピースをタップすると、
+                選択対象が変わります。
+                同じピースを再度タップすると、
+                選択が解除されます。
+            </p>
+
+            <h3>■ うごきかた</h3>
+
+            <p>
+                1コマずつ：上下左右の隣の空きマスに
+                1マスずつ移動できます。
+            </p>
+
+            <p>
+                ちょくせん：途中に障害物がなければ、
+                上下左右に何マスでも移動できます。
+            </p>
+
+            <p>
+                どちらも1回の移動を1手と数えます。
+                移動方式を変更すると初期配置に戻ります。
+            </p>
+
+            <h3>■ クリアと自己ベスト</h3>
+
+            <p>
+                完成図で指定されたピースを
+                正しい位置にそろえるとクリアです。
+                今回の手数と自己ベストが表示されます。
+            </p>
+
+            <p>
+                自己ベストは問題ごと、
+                移動方式ごとに記録されます。
+            </p>
+
+            <h3>■ 問題読込</h3>
+
+            <p>
+                問題一覧から好きな問題を選び、
+                問題読込ボタンを押してください。
+            </p>
+
+            <h3>■ リスタート</h3>
+
+            <p>
+                現在の問題を初期配置に戻します。
+                移動手数は0になります。
+            </p>
+
+            <h3>■ スマートフォンでの操作</h3>
+
+            <p>
+                スマートフォンやタブレットでは、
+                横向きでのプレイをおすすめします。
+            </p>
+
+        </div>
+
+        <button id="guide_close">
+            閉じる
+        </button>
+
+    </dialog>
+
+
+
+    <script type="py"
+            src="main.py?v=11" async>
+    </script>
+
+</body>
+
+</html>
