@@ -214,6 +214,11 @@ def draw_game():
     draw_selected_piece()
     draw_hint_piece()
 
+    # 完成図の描画
+    if answer_board and hint_level >= 1:
+        draw_answer_board()
+
+
 
 # =========================
 # クリア判定
@@ -817,7 +822,6 @@ def select_move_straight(event):
 
     change_move_mode("straight")
 
-
 # =========================
 # 完成図の描画
 # =========================
@@ -825,6 +829,13 @@ def draw_answer_board():
 
     if not answer_board:
         return
+
+ # 確認用
+    document.getElementById(
+        "answer_area"
+    ).querySelector("p").textContent = "完成図（修正版）"
+
+
 
     answer_canvas.width = COLS * CELL
     answer_canvas.height = ROWS * CELL
@@ -837,6 +848,37 @@ def draw_answer_board():
         answer_canvas.height
     )
 
+    # =========================
+    # タイル画像の描画
+    # =========================
+    for y in range(ROWS):
+
+        for x in range(COLS):
+
+            tile = board[y][x]
+
+            if tile and tile.get("image_name"):
+
+                folder = tile.get("folder", "")
+                name = tile["image_name"]
+
+                path = f"images/{folder}/{name}"
+
+                img = image_cache.get(path)
+
+                if img is not None:
+
+                    answer_ctx.drawImage(
+                        img,
+                        x * CELL,
+                        y * CELL,
+                        CELL,
+                        CELL
+                    )
+
+    # =========================
+    # ピース画像の描画
+    # =========================
     for y in range(ROWS):
 
         for x in range(COLS):
