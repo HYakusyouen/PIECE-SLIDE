@@ -14,28 +14,28 @@
   "board": [
     [
       {
-        "image_name": "nudori_sikaku.png",
+        "image_name": "black.png",
         "folder": "tiles1",
         "walk": 1,
         "flag_1": false,
         "flag_2": false,
         "damage": 0,
         "point": 0,
-        "keyword_1": "inu",
+        "keyword_1": "",
         "keyword_2": "",
         "message_1": "",
         "message_2": "",
         "message_3": ""
       },
       {
-        "image_name": "nudori_sikaku.png",
+        "image_name": "black.png",
         "folder": "tiles1",
         "walk": 1,
         "flag_1": false,
         "flag_2": false,
         "damage": 0,
         "point": 0,
-        "keyword_1": "kuma",
+        "keyword_1": "",
         "keyword_2": "",
         "message_1": "",
         "message_2": "",
@@ -44,21 +44,83 @@
     ],
     [
       {
-        "image_name": "nudori_sikaku.png",
+        "image_name": "black.png",
         "folder": "tiles1",
         "walk": 1,
         "flag_1": false,
         "flag_2": false,
         "damage": 0,
         "point": 0,
-        "keyword_1": "inu",
+        "keyword_1": "",
         "keyword_2": "",
         "message_1": "",
         "message_2": "",
         "message_3": ""
       },
       {
-        "image_name": "nudori_sikaku.png",
+        "image_name": "black.png",
+        "folder": "tiles1",
+        "walk": 1,
+        "flag_1": false,
+        "flag_2": false,
+        "damage": 0,
+        "point": 0,
+        "keyword_1": "",
+        "keyword_2": "",
+        "message_1": "",
+        "message_2": "",
+        "message_3": ""
+      }
+    ]
+  ],
+  "answer_tiles": [
+    [
+      {
+        "image_name": "black.png",
+        "folder": "tiles1",
+        "walk": 1,
+        "flag_1": false,
+        "flag_2": false,
+        "damage": 0,
+        "point": 0,
+        "keyword_1": "",
+        "keyword_2": "",
+        "message_1": "",
+        "message_2": "",
+        "message_3": ""
+      },
+      {
+        "image_name": "black.png",
+        "folder": "tiles1",
+        "walk": 1,
+        "flag_1": false,
+        "flag_2": false,
+        "damage": 0,
+        "point": 0,
+        "keyword_1": "",
+        "keyword_2": "",
+        "message_1": "",
+        "message_2": "",
+        "message_3": ""
+      }
+    ],
+    [
+      {
+        "image_name": "black.png",
+        "folder": "tiles1",
+        "walk": 1,
+        "flag_1": false,
+        "flag_2": false,
+        "damage": 0,
+        "point": 0,
+        "keyword_1": "",
+        "keyword_2": "",
+        "message_1": "",
+        "message_2": "",
+        "message_3": ""
+      },
+      {
+        "image_name": "black.png",
         "folder": "tiles1",
         "walk": 1,
         "flag_1": false,
