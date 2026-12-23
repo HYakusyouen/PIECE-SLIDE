@@ -133,11 +133,16 @@ def draw_board():
                             CELL,
                             CELL
                         )
-
 # =========================
 # ピースの描画
 # =========================
 def draw_pieces():
+
+    # 駒サイズをセルの80％にする
+    size = int(CELL * 0.8)
+
+    # セルの中央に配置するための余白
+    offset = (CELL - size) / 2
 
     for p in pieces:
 
@@ -150,37 +155,16 @@ def draw_pieces():
 
         if img is not None:
 
-            x = p["x"] * CELL
-            y = p["y"] * CELL
+            x = p["x"] * CELL + offset
+            y = p["y"] * CELL + offset
 
-            angle = p.get("angle", 0)
-
-            # 描画状態を保存
-            ctx.save()
-
-            # ピースの中心を回転の中心にする
-            ctx.translate(
-                x + CELL / 2,
-                y + CELL / 2
-            )
-
-            # 反時計回りに回転
-            ctx.rotate(
-                math.radians(-angle)
-            )
-
-            # ピースを描画
             ctx.drawImage(
                 img,
-                -CELL / 2,
-                -CELL / 2,
-                CELL,
-                CELL
+                x,
+                y,
+                size,
+                size
             )
-
-            # 描画状態を復元
-            ctx.restore()
-
 
 
 
@@ -720,26 +704,32 @@ def update_move_count():
 
 
 # =========================
-# 選択中のピースの表示
+# 選択した駒の黄色枠
 # =========================
 def draw_selected_piece():
 
     if selected_piece is None:
         return
 
-    x = selected_piece["x"] * CELL
-    y = selected_piece["y"] * CELL
+    # 駒サイズ
+    size = int(CELL * 0.8)
 
+    # セルの中央に配置
+    offset = (CELL - size) / 2
+
+    x = selected_piece["x"] * CELL + offset
+    y = selected_piece["y"] * CELL + offset
+
+    # 黄色枠
     ctx.strokeStyle = "#ffff00"
     ctx.lineWidth = 5
 
     ctx.strokeRect(
-        x + 3,
-        y + 3,
-        CELL - 6,
-        CELL - 6
+        x,
+        y,
+        size,
+        size
     )
-
 
 
 # =========================
@@ -833,7 +823,7 @@ def draw_answer_board():
  # 確認用
     document.getElementById(
         "answer_area"
-    ).querySelector("p").textContent = "完成図（修正版）"
+    ).querySelector("p").textContent = "完成図"
 
 
 
@@ -868,17 +858,26 @@ def draw_answer_board():
 
                 if img is not None:
 
+                    # 駒サイズをセルの80％にする
+                    size = int(CELL * 0.8)
+
+                    # セルの中央に配置する
+                    offset = (CELL - size) / 2
+
                     answer_ctx.drawImage(
                         img,
-                        x * CELL,
-                        y * CELL,
-                        CELL,
-                        CELL
+                        x * CELL + offset,
+                        y * CELL + offset,
+                        size,
+                        size
                     )
 
     # =========================
     # ピース画像の描画
     # =========================
+    size = int(CELL * 0.8)
+    offset = (CELL - size) / 2
+
     for y in range(ROWS):
 
         for x in range(COLS):
@@ -898,10 +897,10 @@ def draw_answer_board():
 
                     answer_ctx.drawImage(
                         img,
-                        x * CELL,
-                        y * CELL,
-                        CELL,
-                        CELL
+                        x * CELL + offset,
+                        y * CELL + offset,
+                        size,
+                        size
                     )
 
     # ヒントで選択した完成図のピース
