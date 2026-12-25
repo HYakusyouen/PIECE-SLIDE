@@ -8,7 +8,7 @@
     <meta name="viewport"
           content="width=device-width, initial-scale=1.0">
 
-    <title>PIECE_SLIDE WEB</title>
+    <title>POSITION_TRADE WEB</title>
 
     <script type="module"
         src="https://pyscript.net/releases/2025.8.1/core.js">
@@ -255,13 +255,65 @@
             background-color: #6496ff;
             color: black;
         }
+
+        /* タイトル横の移動条件表示 */
+        .level_info {
+            display: inline-block;
+
+            background-color: #333333;
+
+            border-radius: 8px;
+
+            padding: 4px 10px;
+            margin-left: 8px;
+
+            font-size: 16px;
+            white-space: nowrap;
+            vertical-align: middle;
+        }
+
+        #diagonal_info,
+        #jump_info {
+            color: #7fff00;
+            margin: 0 4px;
+        }
+
+        /* 移動方式の表示 */
+        #move_mode_info {
+            color: #ffff00;
+            margin: 0 4px;
+        }
+
+        /* クリアポップの条件表示 */
+        #win_popup .level_info {
+            font-size: 15px;
+            white-space: normal;
+            margin: 5px 0;
+        }
+
+        #win_diagonal,
+        #win_jump,
+        #win_move_mode {
+            display: inline-block;
+            margin: 3px;
+            white-space: nowrap;
+        }
+
     </style>
 
 </head>
 
 <body>
 
-    <h1>PIECE_SLIDE WEB</h1>
+    <h1>
+        POSITION_TRADE WEB
+
+        <span class="level_info">
+            <span id="diagonal_info">斜め：○</span>
+            <span id="jump_info">飛び：○</span>
+            <span id="move_mode_info">移動：１コマ</span>
+        </span>
+    </h1>
 
     <div class="game_layout">
 
@@ -277,6 +329,10 @@
                 問題を選択してください
             </p>
 
+            <p id="turn_message">
+                味方の手番です
+            </p>
+            
             <p id="move_count">
                 移動手数：0手
             </p>
@@ -305,8 +361,22 @@
                 </button>
 
                 <button id="move_straight_button">
-                    ちょくせん
+                    直線
                 </button>
+
+                <!-- ゲームモード選択 -->
+                <select id="game_mode_select">
+                    <option value="solo">一人用パズル</option>
+                    <option value="versus">二人対戦</option>
+                </select>
+
+                <!-- 難易度選択 -->
+                <select id="level_select">
+                    <option value="0">やさしい</option>
+                    <option value="1">ふつう</option>
+                    <option value="2">むずかしい</option>
+                    <option value="3">とてもむずかしい</option>
+                </select>
 
                 <button id="guide_button">
                     ガイド
@@ -336,103 +406,195 @@
 
     </div>
 
-<!-- クリアポップアップ -->
+<!-- クリア・勝利ポップアップ -->
 <dialog id="win_popup">
 
-    <h2>クリア！</h2>
+    <h2 id="win_title">クリア！</h2>
 
     <h3>おめでとうございます！</h3>
 
-    <p id="win_moves">今回の手数：0手</p>
+        <!-- クリア時の移動条件 -->
+        <div class="level_info">
 
-    <p id="win_best">自己ベスト：0手</p>
+            <span id="win_diagonal"></span>
 
-    <button id="win_close_button">
-        OK
-    </button>
+            <span id="win_jump"></span>
 
-</dialog>
+            <span id="win_move_mode"></span>
+
+        </div>
+
+        <!-- 今回の移動手数 -->
+        <p id="win_moves"></p>
+
+        <!-- 自己ベスト -->
+        <p id="win_best"></p>
+
+        <button id="win_close_button">
+            OK
+        </button>
+
+    </dialog>
 
 
     <!-- 遊び方ガイド -->
     <dialog id="guide_popup">
 
-        <h2>PIECE_SLIDE 遊び方ガイド</h2>
+        <h2>POSITION_TRADE 遊び方ガイド</h2>
 
         <div class="guide_content">
 
             <h3>■ ゲームの目的</h3>
 
             <p>
-                盤上のピースを上下左右に移動させ、
-                完成図と同じ配置にそろえるパズルです。
+                プレイヤーAとプレイヤーBの駒を
+                交互に移動させ、目標図で指定された
+                位置に駒を移動させるゲームです。
             </p>
 
-            <h3>■ ピースの移動</h3>
+            <h3>■ 一人用パズル</h3>
 
             <p>
-                動かしたいピースをタップしてください。
-                黄色の枠が表示されます。
-                次に移動先の空きマスをタップすると、
-                ピースが移動します。
-            </p>
-
-            <p>
-                斜め方向への移動や、他のピース、
-                通行禁止マスを飛び越えることはできません。
-            </p>
-
-            <h3>■ 選択の変更・解除</h3>
-
-            <p>
-                別のピースをタップすると、
-                選択対象が変わります。
-                同じピースを再度タップすると、
-                選択が解除されます。
-            </p>
-
-            <h3>■ うごきかた</h3>
-
-            <p>
-                1コマずつ：上下左右の隣の空きマスに
-                1マスずつ移動できます。
+                一人で両チームの駒を操作します。
+                交互に駒を移動させ、
+                両チームの駒を目標地点にそろえると
+                クリアとなります。
             </p>
 
             <p>
-                ちょくせん：途中に障害物がなければ、
-                上下左右に何マスでも移動できます。
+                できるだけ少ない手数で
+                クリアすることを目指してください。
+            </p>
+
+            <h3>■ 二人対戦</h3>
+
+            <p>
+                手前側がプレイヤーA、
+                上側がプレイヤーBです。
+                交互に自分のチームの駒を移動させます。
             </p>
 
             <p>
-                どちらも1回の移動を1手と数えます。
-                移動方式を変更すると初期配置に戻ります。
+                先に自分のチームの目標地点を
+                すべて埋めたプレイヤーの勝利です。
             </p>
 
-            <h3>■ クリアと自己ベスト</h3>
+            <h3>■ 手番の確認</h3>
 
             <p>
-                完成図で指定されたピースを
-                正しい位置にそろえるとクリアです。
-                今回の手数と自己ベストが表示されます。
+                現在移動できるチームの駒は、
+                赤色の枠がゆっくり点滅します。
             </p>
 
             <p>
-                自己ベストは問題ごと、
-                移動方式ごとに記録されます。
+                駒を選択すると点滅が停止し、
+                選択した駒が黄色の枠で囲まれます。
             </p>
 
-            <h3>■ 問題読込</h3>
+
+            <h3>■ 駒の移動方法</h3>
 
             <p>
-                問題一覧から好きな問題を選び、
+                移動させたい駒をタップし、
+                次に移動先の空きマスをタップします。
+                移動が完了すると手番が交代します。
+            </p>
+
+            <p>
+                選択した駒をもう一度タップすると、
+                選択を解除できます。
+            </p>
+
+            <h3>■ 移動方式</h3>
+
+            <p>
+                1コマずつ：
+                通常の移動は隣の空きマスまでです。
+            </p>
+
+            <p>
+                直線：
+                移動経路に障害物がなければ、
+                許可された方向へ何マスでも移動できます。
+            </p>
+
+            <h3>■ 自動パス</h3>
+
+            <p>
+                手番のチームに移動できる駒がない場合は、
+                自動的にパスとなり、相手の手番になります。
+                パスは移動手数に含まれません。
+            </p>
+
+            <p>
+                両チームとも移動できない場合は、
+                ゲーム終了となります。
+                リスタートして再挑戦してください。
+            </p>
+
+
+
+
+
+            <h3>■ 難易度設定</h3>
+
+            <p>
+                やさしい：
+                斜め移動と駒の飛び越しができます。
+            </p>
+
+            <p>
+                ふつう：
+                斜め移動ができますが、
+                駒の飛び越しはできません。
+            </p>
+
+            <p>
+                むずかしい：
+                駒の飛び越しができますが、
+                斜め移動はできません。
+            </p>
+
+            <p>
+                とてもむずかしい：
+                斜め移動も駒の飛び越しもできません。
+            </p>
+
+            <h3>■ 駒の飛び越し</h3>
+
+            <p>
+                飛び越しが許可されている場合は、
+                隣接して連続する駒を飛び越えて、
+                最初の空きマスに移動できます。
+                壁を飛び越えることはできません。
+            </p>
+
+            <h3>■ 自己ベスト記録</h3>
+
+            <p>
+                一人用パズルでは、
+                最少移動手数が自己ベストとして
+                保存されます。
+            </p>
+
+            <p>
+                記録は問題別、移動方式別、
+                難易度別に保存されます。
+                二人対戦では保存されません。
+            </p>
+
+            <h3>■ 問題読込・リスタート</h3>
+
+            <p>
+                問題一覧から好きな問題を選択し、
                 問題読込ボタンを押してください。
             </p>
 
-            <h3>■ リスタート</h3>
-
             <p>
-                現在の問題を初期配置に戻します。
-                移動手数は0になります。
+                リスタートボタンを押すと、
+                現在の問題の初期配置に戻ります。
+                ゲームモードや難易度を変更した場合も
+                最初からやり直します。
             </p>
 
             <h3>■ スマートフォンでの操作</h3>
@@ -453,7 +615,7 @@
 
 
     <script type="py"
-            src="main.py?v=13" async>
+            src="main.py?v=31" async>
     </script>
 
 </body>
