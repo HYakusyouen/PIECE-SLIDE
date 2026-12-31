@@ -903,20 +903,49 @@ def draw_answer_board():
                         size
                     )
 
-    # ヒントで選択した完成図のピース
-    if hint_level == 2 and hint_cell is not None:
 
-        gx, gy = hint_cell
+    # =========================
+    # 完成図の格子線の描画
+    # =========================
+    if grid_visible:
 
-        answer_ctx.strokeStyle = "#00ff00"
-        answer_ctx.lineWidth = 8
+        answer_ctx.strokeStyle = grid_color
+        answer_ctx.lineWidth = grid_width
 
-        answer_ctx.strokeRect(
-            gx * CELL + 4,
-            gy * CELL + 4,
-            CELL - 8,
-            CELL - 8
-        )
+        answer_ctx.beginPath()
+
+        # 縦の格子線
+        for x in range(COLS + 1):
+
+            px = x * CELL
+
+            answer_ctx.moveTo(px, 0)
+            answer_ctx.lineTo(px, ROWS * CELL)
+
+        # 横の格子線
+        for y in range(ROWS + 1):
+
+            py = y * CELL
+
+            answer_ctx.moveTo(0, py)
+            answer_ctx.lineTo(COLS * CELL, py)
+
+        answer_ctx.stroke()
+
+    # # ヒントで選択した完成図のピース
+    # if hint_level == 2 and hint_cell is not None:
+
+    #     gx, gy = hint_cell
+
+    #     answer_ctx.strokeStyle = "#00ff00"
+    #     answer_ctx.lineWidth = 8
+
+    #     answer_ctx.strokeRect(
+    #         gx * CELL + 4,
+    #         gy * CELL + 4,
+    #         CELL - 8,
+    #         CELL - 8
+    #     )
 
 
 # =========================
