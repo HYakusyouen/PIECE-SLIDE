@@ -255,6 +255,32 @@
             background-color: #6496ff;
             color: black;
         }
+    /* 問題選択確認ポップアップ */
+    #map_confirm_popup {
+        width: 85%;
+        max-width: 350px;
+        box-sizing: border-box;
+        background-color: #fffdf0;
+        color: black;
+        border: 3px solid #8b5e2b;
+        border-radius: 15px;
+        padding: 20px;
+    }
+
+    #map_confirm_popup h2 {
+        color: #8b5e2b;
+        font-size: 22px;
+    }
+
+    #map_confirm_popup::backdrop {
+        background-color: rgba(0, 0, 0, 0.6);
+    }
+
+    #selected_map_name {
+        font-size: 18px;
+        font-weight: bold;
+        overflow-wrap: anywhere;
+    }        
     </style>
 
 </head>
@@ -292,10 +318,6 @@
                     <option value="">問題を選択</option>
                 </select>
 
-                <button id="load_button">
-                    問題読込
-                </button>
-
                 <button id="reset_button">
                     リスタート
                 </button>
@@ -312,7 +334,7 @@
                     ガイド
                 </button>
 
-                <a href="https://www.hyakusyouen.com/２dゲーム紹介/web版ゲーム/"
+                <a href="https://www.hyakusyouen.com/２dゲーム紹介/web版ゲーム/web版ゲーム/"
                 class="home_button">
                     ホームページへ戻る
                 </a>
@@ -335,6 +357,24 @@
         </div>
 
     </div>
+<!-- 問題選択確認ポップアップ -->
+<dialog id="map_confirm_popup">
+
+    <h2>問題の選択</h2>
+
+    <p id="selected_map_name"></p>
+
+    <p>この問題を開始しますか？</p>
+
+    <button id="map_start_button">
+        開始
+    </button>
+
+    <button id="map_cancel_button">
+        キャンセル
+    </button>
+
+</dialog>
 
 <!-- クリアポップアップ -->
 <dialog id="win_popup">
@@ -421,11 +461,13 @@
                 移動方式ごとに記録されます。
             </p>
 
-            <h3>■ 問題読込</h3>
+            <h3>■ 問題の選択</h3>
 
             <p>
-                問題一覧から好きな問題を選び、
-                問題読込ボタンを押してください。
+                問題一覧から好きな問題を選択してください。
+                確認画面が表示されるので、
+                開始ボタンを押してください。
+                cancelボタンを押すと選択を取り消します。
             </p>
 
             <h3>■ リスタート</h3>
@@ -453,7 +495,7 @@
 
 
     <script type="py"
-            src="main.py?v=13" async>
+            src="main.py?v=14" async>
     </script>
 
 </body>

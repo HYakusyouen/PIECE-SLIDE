@@ -48,6 +48,7 @@ game_over = False
 
 initial_pieces = []
 
+current_map_filename = ""
 
 # =========================
 # 回転レベル設定
@@ -434,7 +435,6 @@ def handle_click(event):
 # =========================
 # 問題読込
 # =========================
-@when("click", "#load_button")
 async def load_map(event):
     global selected_piece
     global COLS, ROWS, CELL
@@ -580,6 +580,76 @@ async def load_map(event):
 
         message.textContent = f"読込エラー：{e}"
 
+# =========================
+# 問題選択確認ポップアップ
+# =========================
+@when("change", "#map_select")
+def select_map(event):
+
+    filename = document.getElementById(
+        "map_select"
+    ).value
+
+    if not filename:
+        return
+
+    document.getElementById(
+        "selected_map_name"
+    ).textContent = filename.removesuffix(".json")
+
+    document.getElementById(
+        "map_confirm_popup"
+    ).showModal()
+
+
+# =========================
+# 問題開始ボタン
+# =========================
+@when("click", "#map_start_button")
+async def start_selected_map(event):
+
+    document.getElementById(
+        "map_confirm_popup"
+    ).close()
+
+    select = document.getElementById(
+        "map_select"
+    )
+
+    select.disabled = True
+
+    try:
+        await load_map(event)
+
+    finally:
+        select.disabled = False
+
+
+# =========================
+# 問題選択キャンセル
+# =========================
+@when("click", "#map_cancel_button")
+def cancel_selected_map(event):
+
+    document.getElementById(
+        "map_select"
+    ).value = current_map_filename
+
+    document.getElementById(
+        "map_confirm_popup"
+    ).close()
+
+
+# =========================
+# ESCキーによるキャンセル
+# =========================
+@when("cancel", "#map_confirm_popup")
+def cancel_map_escape(event):
+
+    event.preventDefault()
+
+    cancel_selected_map(event)
+
 
 # =========================
 # 問題一覧の読み込み
@@ -606,6 +676,13 @@ async def load_map_list():
     )
 
     select.textContent = ""
+
+    # 最初に「問題を選択」を表示
+    option = document.createElement("option")
+    option.value = ""
+    option.textContent = "問題を選択"
+
+    select.appendChild(option)
 
     for filename in files:
 
